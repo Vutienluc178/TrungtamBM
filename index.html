@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trung tâm Bồi dưỡng Văn hóa Bình Minh - Quản lý học thêm</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root{
+    --primary:#f5811f;
+    --primary-dark:#d9690c;
+    --secondary:#2c7a7b;
+    --bg:#f7f5f2;
+    --card:#ffffff;
+    --text:#2d2a26;
+    --muted:#7a7268;
+    --border:#e6e0d8;
+    --tot:#2f9e44;
+    --kha:#1c7ed6;
+    --dat:#f08c00;
+    --chuadat:#e03131;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Segoe UI', Tahoma, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+  }
+  header.top{
+    background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+    color:#fff;
+    padding:22px 28px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    box-shadow:0 2px 8px rgba(0,0,0,.15);
+  }
+  header.top .logo{
+    width:52px;height:52px;border-radius:50%;
+    background:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px;
+    flex-shrink:0;
+    overflow:hidden;
+  }
+  header.top .logo img{width:100%;height:100%;object-fit:cover;}
+  header.top h1{margin:0;font-size:20px;letter-spacing:.5px;}
+  header.top p{margin:2px 0 0;font-size:13px;opacity:.9;}
+  header.top .contact{margin:6px 0 0;font-size:12px;opacity:.9;display:flex;gap:14px;flex-wrap:wrap;}
+
+  nav.tabs{
+    display:flex;
+    background:#fff;
+    border-bottom:1px solid var(--border);
+    padding:0 20px;
+    gap:4px;
+    flex-wrap:wrap;
+    position:sticky;
+    top:0;
+    z-index:30;
+    box-shadow:0 1px 3px rgba(0,0,0,.05);
+  }
+  nav.tabs button{
+    border:none;background:none;
+    padding:14px 18px;
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--muted);
+    cursor:pointer;
+    border-bottom:3px solid transparent;
+  }
+  nav.tabs button.active{
+    color:var(--primary-dark);
+    border-bottom-color:var(--primary);
+  }
+
+  main{
+    max-width:1100px;
+    margin:24px auto;
+    padding:0 20px 60px;
+  }
+  .tabpage{display:none;}
+  .tabpage.active{display:block;}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px 22px;
+    margin-bottom:20px;
+    box-shadow:0 1px 3px rgba(0,0,0,.04);
+  }
+  .card h2{margin:0 0 14px;font-size:17px;color:var(--primary-dark);}
+  .card h3{margin:18px 0 10px;font-size:15px;color:var(--secondary);}
+
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;}
+  .field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:160px;}
+  .field label{font-size:12.5px;color:var(--muted);font-weight:600;}
+  input,select,textarea{
+    padding:9px 10px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    font-size:14px;
+    font-family:inherit;
+    background:#fdfcfb;
+  }
+  textarea{resize:vertical;min-height:60px;}
+  button.btn{
+    background:var(--primary);
+    color:#fff;
+    border:none;
+    padding:10px 18px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  button.btn:hover{background:var(--primary-dark);}
+  button.btn.secondary{background:var(--secondary);}
+  button.btn.secondary:hover{background:#215f60;}
+  button.btn.ghost{background:#fff;border:1px solid var(--border);color:var(--text);}
+  button.btn.danger{background:#fff;border:1px solid var(--chuadat);color:var(--chuadat);padding:6px 10px;font-size:12.5px;}
+  button.btn.small{padding:6px 12px;font-size:12.5px;}
+
+  table{width:100%;border-collapse:collapse;margin-top:6px;}
+  th,td{border:1px solid var(--border);padding:8px 10px;font-size:13.5px;text-align:left;}
+  th{background:#faf6f0;color:var(--muted);font-weight:700;}
+  .empty{color:var(--muted);font-size:13.5px;padding:10px 2px;}
+
+  .class-chip-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+  .class-chip{
+    padding:8px 14px;border-radius:20px;border:1px solid var(--border);
+    background:#fff;cursor:pointer;font-size:13.5px;font-weight:600;
+    display:flex;align-items:center;gap:8px;
+  }
+  .class-chip.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+  .class-chip .count{
+    background:rgba(0,0,0,.08);border-radius:10px;padding:1px 7px;font-size:11.5px;
+  }
+  .class-chip.active .count{background:rgba(255,255,255,.25);}
+
+  select.grade-tot{color:var(--tot);font-weight:700;}
+  select.grade-kha{color:var(--kha);font-weight:700;}
+  select.grade-dat{color:var(--dat);font-weight:700;}
+  select.grade-chuadat{color:var(--chuadat);font-weight:700;}
+
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+
+  .hint{font-size:12.5px;color:var(--muted);margin-top:6px;}
+
+  /* Export card */
+  .export-card{
+    position:fixed;
+    left:-9999px;
+    top:0;
+    width:820px;
+    background:#fff;
+    padding:28px 32px 34px;
+    font-family:'Segoe UI', Tahoma, Arial, sans-serif;
+    color:#222;
+  }
+  .export-card .ex-header{text-align:center;border-bottom:3px solid var(--primary);padding-bottom:14px;margin-bottom:16px;}
+  .export-card .ex-header .ex-logo{width:64px;height:64px;border-radius:50%;object-fit:cover;margin-bottom:8px;}
+  .export-card .ex-header .ex-org{font-size:20px;font-weight:800;color:var(--primary-dark);letter-spacing:.5px;}
+  .export-card .ex-header .ex-title{font-size:15px;font-weight:700;margin-top:6px;color:#333;}
+  .export-card .ex-header .ex-contact{font-size:11.5px;color:#666;margin-top:6px;}
+  .export-card .ex-meta{display:flex;justify-content:space-between;font-size:13px;margin-bottom:12px;color:#444;}
+  .export-card table{width:100%;border-collapse:collapse;}
+  .export-card th,.export-card td{border:1px solid #ccc;padding:7px 8px;font-size:12.5px;text-align:center;}
+  .export-card th{background:#fbeee0;color:#7a3e0b;}
+  .export-card td.name{font-weight:600;text-align:left;}
+  .export-card .note-box{margin-top:16px;border:1px dashed #c9a879;background:#fffaf3;padding:10px 12px;border-radius:6px;font-size:12.5px;}
+  .export-card .note-box b{color:var(--primary-dark);}
+  .export-card .ex-footer{margin-top:18px;font-size:11px;color:#888;text-align:right;}
+  .rank-badge{display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;background:#f1e4d0;color:#7a3e0b;font-weight:700;font-size:11.5px;}
+  .rank-1{background:#ffd700;color:#5c4400;}
+  .rank-2{background:#d9d9d9;color:#444;}
+  .rank-3{background:#e5b27a;color:#5c3a10;}
+
+  .grade-tag{display:inline-block;padding:2px 9px;border-radius:10px;font-size:11.5px;font-weight:700;color:#fff;}
+  .tag-tot{background:var(--tot);}
+  .tag-kha{background:var(--kha);}
+  .tag-dat{background:var(--dat);}
+  .tag-chuadat{background:var(--chuadat);}
+
+  .history-item{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:10px 12px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;
+    background:#fdfcfb;
+  }
+  .history-item .info b{color:var(--primary-dark);}
+  .history-item .info span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;}
+  .history-actions{display:flex;gap:6px;}
+
+  #feeTable th,#feeTable td{text-align:center;padding:6px 5px;}
+  #feeTable td:nth-child(2){text-align:left;}
+  .fee-cell{white-space:nowrap;}
+  .fee-cell input[type="checkbox"]{width:16px;height:16px;cursor:pointer;}
+  .fee-date{
+    display:block;
+    margin:4px auto 0;
+    padding:2px 3px;
+    font-size:10.5px;
+    width:100px;
+    border-radius:5px;
+  }
+
+  .doc-item{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:10px 12px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;
+    background:#fdfcfb;
+  }
+  .doc-item .doc-icon{
+    width:34px;height:34px;border-radius:8px;background:#e8f0fe;color:#1a73e8;
+    display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;
+  }
+  .doc-item .info{flex:1;min-width:0;}
+  .doc-item .info b{color:var(--text);}
+  .doc-item .info span{display:block;font-size:12px;color:var(--muted);margin-top:2px;}
+  .doc-item .info .doc-note{color:var(--muted);font-style:italic;}
+  .doc-actions{display:flex;gap:6px;flex-shrink:0;}
+  .drive-folder-box{
+    display:flex;align-items:center;gap:10px;justify-content:space-between;
+    background:#f1f7ff;border:1px solid #cfe0fb;border-radius:8px;padding:10px 14px;margin-top:8px;
+  }
+  .drive-folder-box a{color:#1a73e8;font-weight:600;text-decoration:none;word-break:break-all;}
+  .drive-folder-box a:hover{text-decoration:underline;}
+
+  .stat-grid{display:flex;gap:14px;flex-wrap:wrap;}
+  .stat-box{
+    flex:1;min-width:160px;
+    background:#faf6f0;border:1px solid var(--border);border-radius:10px;
+    padding:16px;text-align:center;
+  }
+  .stat-box .num{font-size:26px;font-weight:800;color:var(--primary-dark);}
+  .stat-box .label{font-size:12.5px;color:var(--muted);margin-top:4px;}
+
+  #weekTable td{vertical-align:top;min-width:130px;}
+  #weekTable th{text-align:center;}
+  .sch-slot{
+    background:#fdf3e7;border:1px solid #f0d9b5;border-radius:6px;
+    padding:6px 8px;margin-bottom:6px;font-size:12px;
+  }
+  .sch-slot b{display:block;color:var(--primary-dark);font-size:12.5px;}
+  .sch-slot.conflict{background:#fdeaea;border-color:#f3b8b8;color:#c92a2a;}
+  .sch-slot.conflict b{color:#c92a2a;}
+
+  /* ===== MOBILE LAYOUT ===== */
+  @media (max-width: 700px){
+    body{-webkit-text-size-adjust:100%;}
+
+    header.top{
+      padding:12px 14px;
+      gap:10px;
+    }
+    header.top .logo{width:40px;height:40px;font-size:18px;}
+    header.top h1{font-size:14.5px;line-height:1.3;}
+    header.top p{font-size:10.5px;}
+    header.top .contact{font-size:10px;gap:4px 10px;margin-top:4px;}
+
+    nav.tabs{
+      padding:0 6px;
+      flex-wrap:nowrap;
+      overflow-x:auto;
+      -webkit-overflow-scrolling:touch;
+      scrollbar-width:none;
+    }
+    nav.tabs::-webkit-scrollbar{display:none;}
+    nav.tabs button{
+      padding:12px 12px;
+      font-size:12.5px;
+      white-space:nowrap;
+      flex:0 0 auto;
+    }
+
+    main{
+      margin:12px auto;
+      padding:0 10px 40px;
+    }
+    .card{padding:14px 14px;border-radius:10px;margin-bottom:14px;}
+    .card h2{font-size:15px;}
+    .card h3{font-size:13.5px;}
+
+    .row{gap:8px;}
+    .field{min-width:0;flex:1 1 100%;}
+    .row > button.btn{flex:1 1 100%;}
+
+    button.btn{padding:11px 14px;font-size:13.5px;}
+    button.btn.small{padding:8px 12px;font-size:12.5px;}
+
+    .toolbar{flex-direction:column;}
+    .toolbar button.btn{width:100%;}
+
+    table{font-size:12px;}
+    th,td{padding:6px 6px;}
+
+    .stat-grid{gap:8px;}
+    .stat-box{flex:1 1 calc(50% - 8px);min-width:0;padding:12px;}
+    .stat-box .num{font-size:20px;}
+
+    .class-chip{padding:7px 12px;font-size:12.5px;}
+
+    .doc-item, .history-item{
+      flex-direction:column;
+      align-items:stretch;
+      gap:8px;
+    }
+    .doc-item .doc-actions, .history-actions{
+      justify-content:flex-end;
+    }
+    .doc-item .info[style*="text-align:right"]{text-align:left !important;}
+
+    .drive-folder-box{flex-direction:column;align-items:flex-start;gap:6px;}
+    .drive-folder-box a{word-break:break-all;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="logo"><img src="https://i.ibb.co/wZRKCnpw/10a9a7ae1ede.png" alt="Logo Bình Minh"></div>
+  <div>
+    <h1>TRUNG TÂM BỒI DƯỠNG VĂN HÓA BÌNH MINH</h1>
+    <p>Hệ thống quản lý lớp học &amp; đánh giá buổi học</p>
+    <div class="contact">
+      <span>📍 184/31/6 Lê Đình Cẩn, Phường Tân Tạo</span>
+      <span>📞 0969 068 849</span>
+      <span>✉️ vutluc@gmail.com</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="tab-dashboard">🏠 Tổng quan</button>
+  <button class="tab-btn" data-tab="tab-class">📚 Quản lý lớp &amp; học sinh</button>
+  <button class="tab-btn" data-tab="tab-schedule">🗓 Lịch học</button>
+  <button class="tab-btn" data-tab="tab-eval">📝 Đánh giá buổi học</button>
+  <button class="tab-btn" data-tab="tab-fee">💰 Học phí</button>
+  <button class="tab-btn" data-tab="tab-docs">📁 Tài liệu lớp</button>
+  <button class="tab-btn" data-tab="tab-summary">📊 Tổng kết tháng</button>
+  <button class="tab-btn" data-tab="tab-history">🗂 Lịch sử đánh giá</button>
+</nav>
+
+<main>
+
+  <!-- TAB 0: DASHBOARD -->
+  <div id="tab-dashboard" class="tabpage active">
+    <div class="card">
+      <h2>Tổng quan trung tâm</h2>
+      <div class="stat-grid" id="statGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2>🔍 Tìm kiếm học sinh toàn trung tâm</h2>
+      <div class="row">
+        <div class="field">
+          <input type="text" id="globalSearchInput" placeholder="Nhập tên hoặc số điện thoại học sinh..." oninput="onGlobalSearch()">
+        </div>
+      </div>
+      <div id="searchResults" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="card">
+      <h2>💾 Sao lưu &amp; khôi phục dữ liệu</h2>
+      <div class="hint" style="margin:0 0 10px;">Dữ liệu hiện chỉ lưu trên trình duyệt của máy này. Hãy xuất file sao lưu định kỳ để tránh mất dữ liệu khi xóa cache, đổi máy hoặc đổi trình duyệt.</div>
+      <div class="toolbar" style="margin-top:0;">
+        <button class="btn" onclick="exportBackup()">⬇️ Xuất file sao lưu (.json)</button>
+        <button class="btn ghost" onclick="document.getElementById('restoreFileInput').click()">⬆️ Khôi phục từ file</button>
+        <input type="file" id="restoreFileInput" accept=".json,application/json" style="display:none;" onchange="importBackup(event)">
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 1: CLASS & STUDENT MANAGEMENT -->
+  <div id="tab-class" class="tabpage">
+
+    <div class="card">
+      <h2>Tạo lớp mới</h2>
+      <div class="row">
+        <div class="field" style="max-width:320px;">
+          <label>Tên lớp</label>
+          <input type="text" id="newClassName" placeholder="VD: Toán 6A, Văn 9 nâng cao...">
+        </div>
+        <button class="btn" onclick="addClass()">+ Tạo lớp</button>
+      </div>
+
+      <h3>Danh sách lớp</h3>
+      <div class="class-chip-list" id="classChipList"></div>
+    </div>
+
+    <div class="card" id="studentCard" style="display:none;">
+      <h2 id="studentCardTitle">Học sinh của lớp</h2>
+
+      <div class="row">
+        <div class="field">
+          <label>Họ và tên</label>
+          <input type="text" id="stuName" placeholder="Nguyễn Văn A">
+        </div>
+        <div class="field" style="max-width:170px;">
+          <label>Ngày sinh</label>
+          <input type="date" id="stuDob">
+        </div>
+        <div class="field" style="max-width:170px;">
+          <label>Số điện thoại</label>
+          <input type="text" id="stuPhone" placeholder="09xxxxxxxx">
+        </div>
+        <div class="field">
+          <label>Địa chỉ</label>
+          <input type="text" id="stuAddress" placeholder="Số nhà, đường, phường/xã...">
+        </div>
+        <button class="btn" id="stuSubmitBtn" onclick="submitStudentForm()">+ Thêm học sinh</button>
+        <button class="btn ghost" id="stuCancelBtn" style="display:none;" onclick="cancelEditStudent()">Hủy</button>
+      </div>
+
+      <div style="overflow-x:auto;">
+      <table id="studentTable">
+        <thead>
+          <tr><th>#</th><th>Họ và tên</th><th>Ngày sinh</th><th>SĐT</th><th>Địa chỉ</th><th></th></tr>
+        </thead>
+        <tbody id="studentTableBody"></tbody>
+      </table>
+      </div>
+      <div class="empty" id="studentEmpty">Chưa có học sinh nào trong lớp này.</div>
+    </div>
+  </div>
+
+  <!-- TAB SCHEDULE: WEEKLY TIMETABLE -->
+  <div id="tab-schedule" class="tabpage">
+    <div class="card">
+      <h2>Lịch học theo lớp</h2>
+      <div class="row">
+        <div class="field">
+          <label>Chọn lớp</label>
+          <select id="schClassSelect" onchange="onScheduleContextChange()"></select>
+        </div>
+        <div class="field" style="max-width:140px;">
+          <label>Thứ</label>
+          <select id="schDay">
+            <option value="2">Thứ 2</option>
+            <option value="3">Thứ 3</option>
+            <option value="4">Thứ 4</option>
+            <option value="5">Thứ 5</option>
+            <option value="6">Thứ 6</option>
+            <option value="7">Thứ 7</option>
+            <option value="8">Chủ nhật</option>
+          </select>
+        </div>
+        <div class="field" style="max-width:120px;">
+          <label>Giờ bắt đầu</label>
+          <input type="time" id="schStart" value="18:00">
+        </div>
+        <div class="field" style="max-width:120px;">
+          <label>Giờ kết thúc</label>
+          <input type="time" id="schEnd" value="19:30">
+        </div>
+        <div class="field" style="max-width:150px;">
+          <label>Phòng học</label>
+          <input type="text" id="schRoom" placeholder="VD: Phòng 101">
+        </div>
+        <button class="btn" onclick="addScheduleSlot()">+ Thêm lịch</button>
+      </div>
+
+      <div id="schNoClass" class="empty">Vui lòng tạo lớp trước ở tab "Quản lý lớp &amp; học sinh".</div>
+      <div id="schList" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="card">
+      <h2>📌 Thời khóa biểu riêng của lớp đã chọn</h2>
+      <table id="classScheduleTable">
+        <thead>
+          <tr><th style="width:120px;">Thứ</th><th>Giờ học</th><th>Phòng</th></tr>
+        </thead>
+        <tbody id="classScheduleTableBody"></tbody>
+      </table>
+      <div class="empty" id="classScheduleEmpty">Lớp này chưa có lịch học nào.</div>
+      <div class="toolbar">
+        <button class="btn secondary" onclick="exportClassSchedule()">🖼 Xuất ảnh thời khóa biểu lớp</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Thời khóa biểu tuần (toàn trung tâm)</h2>
+      <div style="overflow-x:auto;">
+      <table id="weekTable">
+        <thead>
+          <tr>
+            <th>Thứ 2</th><th>Thứ 3</th><th>Thứ 4</th><th>Thứ 5</th><th>Thứ 6</th><th>Thứ 7</th><th>Chủ nhật</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td id="weekCol-2"></td><td id="weekCol-3"></td><td id="weekCol-4"></td>
+            <td id="weekCol-5"></td><td id="weekCol-6"></td><td id="weekCol-7"></td><td id="weekCol-8"></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="hint">Ô có nền đỏ nghĩa là bị trùng phòng và trùng giờ với lớp khác trong cùng một ngày.</div>
+    </div>
+  </div>
+
+  <!-- TAB 2: EVALUATION -->
+  <div id="tab-eval" class="tabpage">
+    <div class="card">
+      <h2>Đánh giá buổi học</h2>
+      <div class="row">
+        <div class="field">
+          <label>Chọn lớp</label>
+          <select id="evalClassSelect" onchange="onEvalContextChange()"></select>
+        </div>
+        <div class="field" style="max-width:180px;">
+          <label>Ngày học</label>
+          <input type="date" id="evalDate" onchange="onEvalContextChange()">
+        </div>
+        <div class="field" style="max-width:170px;">
+          <label>Đặt tất cả = </label>
+          <select id="bulkGrade" onchange="applyBulkGrade()">
+            <option value="">-- chọn nhanh --</option>
+            <option value="Tốt">Tốt</option>
+            <option value="Khá">Khá</option>
+            <option value="Đạt">Đạt</option>
+            <option value="Chưa đạt">Chưa đạt</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="evalNoClass" class="empty">Vui lòng tạo lớp và thêm học sinh trước ở tab "Quản lý lớp &amp; học sinh".</div>
+
+      <div id="evalContent" style="display:none;">
+        <div style="overflow-x:auto;">
+        <table id="evalTable">
+          <thead>
+            <tr>
+              <th style="width:26px;">#</th>
+              <th>Họ và tên học sinh</th>
+              <th>Chuyên cần</th>
+              <th>Thái độ học tập</th>
+              <th>Bài tập lớp</th>
+              <th>Bài tập về nhà</th>
+            </tr>
+          </thead>
+          <tbody id="evalTableBody"></tbody>
+        </table>
+        </div>
+
+        <h3>Dặn dò chung cho cả lớp (buổi học này)</h3>
+        <textarea id="evalNote" placeholder="VD: Cả lớp ôn lại chương 2, kiểm tra 15 phút vào buổi sau..."></textarea>
+
+        <div class="toolbar">
+          <button class="btn" onclick="saveEvaluation()">💾 Lưu đánh giá</button>
+          <button class="btn secondary" onclick="exportImage()">🖼 Xuất ảnh buổi học</button>
+        </div>
+        <div class="hint">Lưu trước, sau đó có thể xuất ảnh tổng hợp để gửi phụ huynh hoặc lưu trữ.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: TUITION FEE -->
+  <div id="tab-fee" class="tabpage">
+    <div class="card">
+      <h2>Theo dõi đóng học phí theo tháng</h2>
+      <div class="row">
+        <div class="field">
+          <label>Chọn lớp</label>
+          <select id="feeClassSelect" onchange="onFeeContextChange()"></select>
+        </div>
+        <div class="field" style="max-width:140px;">
+          <label>Năm</label>
+          <select id="feeYearSelect" onchange="onFeeContextChange()"></select>
+        </div>
+        <div class="field" style="max-width:200px;">
+          <label>Học phí / tháng (VNĐ)</label>
+          <input type="number" id="feeAmount" min="0" step="10000" placeholder="VD: 500000">
+        </div>
+        <button class="btn" onclick="saveClassFee()">💾 Lưu học phí</button>
+      </div>
+
+      <div id="feeNoClass" class="empty">Vui lòng tạo lớp và thêm học sinh trước ở tab "Quản lý lớp &amp; học sinh".</div>
+
+      <div id="feeContent" style="display:none;">
+        <div style="overflow-x:auto;">
+        <table id="feeTable">
+          <thead>
+            <tr>
+              <th style="width:26px;">#</th>
+              <th style="min-width:130px;">Họ và tên</th>
+              <th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th><th>T6</th>
+              <th>T7</th><th>T8</th><th>T9</th><th>T10</th><th>T11</th><th>T12</th>
+              <th style="min-width:60px;">Đã đóng</th>
+            </tr>
+          </thead>
+          <tbody id="feeTableBody"></tbody>
+        </table>
+        </div>
+        <div class="hint" id="feeSummary" style="margin-top:10px;font-weight:600;"></div>
+        <div class="hint">Tích chọn ô của tháng khi học sinh đóng học phí — hệ thống tự ghi lại đúng ngày đóng (mặc định là hôm nay), có thể chỉnh lại nếu ghi nhận sau.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📋 Danh sách học phí quá hạn / công nợ (toàn trung tâm)</h2>
+      <div class="row">
+        <div class="field" style="max-width:150px;">
+          <label>Tính đến tháng</label>
+          <select id="debtMonthSelect" onchange="renderDebtList()"></select>
+        </div>
+        <div class="field" style="max-width:130px;">
+          <label>Năm</label>
+          <select id="debtYearSelect" onchange="renderDebtList()"></select>
+        </div>
+      </div>
+      <div id="debtList" style="margin-top:10px;"></div>
+      <div class="empty" id="debtEmpty">Không có học sinh nào nợ học phí tính đến thời điểm này.</div>
+      <div class="hint">Chỉ tính cho các lớp đã thiết lập mức học phí/tháng. Số tháng nợ = số tháng từ tháng 1 đến tháng đã chọn chưa được tích đóng.</div>
+    </div>
+  </div>
+
+  <!-- TAB 4: DOCUMENTS (GOOGLE DRIVE) -->
+  <div id="tab-docs" class="tabpage">
+    <div class="card">
+      <h2>Tài liệu lớp học (liên kết Google Drive)</h2>
+      <div class="row">
+        <div class="field">
+          <label>Chọn lớp</label>
+          <select id="docClassSelect" onchange="onDocContextChange()"></select>
+        </div>
+      </div>
+
+      <div id="docNoClass" class="empty">Vui lòng tạo lớp trước ở tab "Quản lý lớp &amp; học sinh".</div>
+
+      <div id="docContent" style="display:none;">
+        <h3>Thư mục Google Drive chung của lớp</h3>
+        <div class="row">
+          <div class="field">
+            <label>Link thư mục Drive của lớp</label>
+            <input type="url" id="docFolderUrl" placeholder="https://drive.google.com/drive/folders/...">
+          </div>
+          <button class="btn" onclick="saveClassDriveFolder()">💾 Lưu thư mục</button>
+        </div>
+        <div class="drive-folder-box" id="docFolderBox" style="display:none;">
+          <span>📂 Thư mục Drive lớp: <a id="docFolderLink" href="#" target="_blank" rel="noopener">mở link</a></span>
+        </div>
+
+        <h3>Danh sách tài liệu</h3>
+        <div class="row">
+          <div class="field">
+            <label>Tên tài liệu</label>
+            <input type="text" id="docName" placeholder="VD: Đề cương ôn tập giữa kỳ">
+          </div>
+          <div class="field">
+            <label>Link Google Drive (file/folder)</label>
+            <input type="url" id="docUrl" placeholder="https://drive.google.com/file/d/....">
+          </div>
+          <div class="field">
+            <label>Ghi chú</label>
+            <input type="text" id="docNote" placeholder="Tùy chọn">
+          </div>
+          <button class="btn" onclick="addDocument()">+ Thêm tài liệu</button>
+        </div>
+
+        <div id="docList" style="margin-top:12px;"></div>
+        <div class="empty" id="docEmpty">Chưa có tài liệu nào cho lớp này.</div>
+        <div class="hint">Tải tài liệu lên Google Drive như bình thường, sau đó chọn "Chia sẻ / Sao chép liên kết" và dán vào đây để quản lý tập trung theo từng lớp.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 5: MONTHLY SUMMARY / RANKING -->
+  <div id="tab-summary" class="tabpage">
+    <div class="card">
+      <h2>Tổng kết đánh giá theo tháng &amp; xếp loại học viên</h2>
+      <div class="row">
+        <div class="field">
+          <label>Chọn lớp</label>
+          <select id="sumClassSelect" onchange="onSummaryContextChange()"></select>
+        </div>
+        <div class="field" style="max-width:150px;">
+          <label>Tháng</label>
+          <select id="sumMonthSelect" onchange="onSummaryContextChange()"></select>
+        </div>
+        <div class="field" style="max-width:130px;">
+          <label>Năm</label>
+          <select id="sumYearSelect" onchange="onSummaryContextChange()"></select>
+        </div>
+      </div>
+
+      <div id="sumNoClass" class="empty">Chưa có buổi học nào được đánh giá trong lớp/tháng này.</div>
+
+      <div id="sumContent" style="display:none;">
+        <div style="overflow-x:auto;">
+        <table id="sumTable">
+          <thead>
+            <tr>
+              <th style="width:40px;">Hạng</th>
+              <th>Họ và tên</th>
+              <th>Số buổi</th>
+              <th>Chuyên cần</th>
+              <th>Thái độ học tập</th>
+              <th>Bài tập lớp</th>
+              <th>Bài tập về nhà</th>
+              <th>Điểm TB</th>
+              <th>Xếp loại</th>
+            </tr>
+          </thead>
+          <tbody id="sumTableBody"></tbody>
+        </table>
+        </div>
+        <div class="toolbar">
+          <button class="btn secondary" onclick="exportSummaryImage()">🖼 Xuất ảnh tổng kết</button>
+        </div>
+        <div class="hint">Quy đổi điểm: Tốt = 4, Khá = 3, Đạt = 2, Chưa đạt = 1. Điểm TB là trung bình 4 tiêu chí qua tất cả buổi học đã lưu trong tháng, danh sách xếp từ cao xuống thấp.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 6: HISTORY -->
+  <div id="tab-history" class="tabpage">
+    <div class="card">
+      <h2>Lịch sử các buổi đã đánh giá</h2>
+      <div id="historyList"></div>
+      <div class="empty" id="historyEmpty">Chưa có buổi học nào được lưu.</div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Hidden export template: buổi học -->
+<div id="exportArea" class="export-card">
+  <div class="ex-header">
+    <img class="ex-logo" src="https://i.ibb.co/wZRKCnpw/10a9a7ae1ede.png" alt="Logo" crossorigin="anonymous">
+    <div class="ex-org">TRUNG TÂM BỒI DƯỠNG VĂN HÓA BÌNH MINH</div>
+    <div class="ex-title">BẢNG ĐÁNH GIÁ BUỔI HỌC</div>
+    <div class="ex-contact">184/31/6 Lê Đình Cẩn, Phường Tân Tạo &nbsp;•&nbsp; ĐT: 0969 068 849 &nbsp;•&nbsp; Email: vutluc@gmail.com</div>
+  </div>
+  <div class="ex-meta">
+    <div><b>Lớp:</b> <span id="exClassName"></span></div>
+    <div><b>Ngày học:</b> <span id="exDate"></span></div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:26px;">STT</th>
+        <th>Họ và tên học sinh</th>
+        <th>Chuyên cần</th>
+        <th>Thái độ học tập</th>
+        <th>Bài tập lớp</th>
+        <th>Bài tập về nhà</th>
+      </tr>
+    </thead>
+    <tbody id="exTableBody"></tbody>
+  </table>
+  <div class="note-box">
+    <b>Dặn dò chung:</b> <span id="exNote"></span>
+  </div>
+  <div class="ex-footer" id="exFooter"></div>
+</div>
+
+<!-- Hidden export template: tổng kết tháng -->
+<div id="summaryExportArea" class="export-card">
+  <div class="ex-header">
+    <img class="ex-logo" src="https://i.ibb.co/wZRKCnpw/10a9a7ae1ede.png" alt="Logo" crossorigin="anonymous">
+    <div class="ex-org">TRUNG TÂM BỒI DƯỠNG VĂN HÓA BÌNH MINH</div>
+    <div class="ex-title">BẢNG TỔNG KẾT ĐÁNH GIÁ THÁNG</div>
+    <div class="ex-contact">184/31/6 Lê Đình Cẩn, Phường Tân Tạo &nbsp;•&nbsp; ĐT: 0969 068 849 &nbsp;•&nbsp; Email: vutluc@gmail.com</div>
+  </div>
+  <div class="ex-meta">
+    <div><b>Lớp:</b> <span id="sumExClassName"></span></div>
+    <div><b>Tháng:</b> <span id="sumExMonth"></span></div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:34px;">Hạng</th>
+        <th style="text-align:left;">Họ và tên</th>
+        <th>Số buổi</th>
+        <th>Chuyên cần</th>
+        <th>Thái độ</th>
+        <th>BT lớp</th>
+        <th>BTVN</th>
+        <th>Điểm TB</th>
+        <th>Xếp loại</th>
+      </tr>
+    </thead>
+    <tbody id="sumExTableBody"></tbody>
+  </table>
+  <div class="hint" style="margin-top:10px;">Quy đổi điểm: Tốt = 4, Khá = 3, Đạt = 2, Chưa đạt = 1. Danh sách xếp từ cao xuống thấp theo Điểm TB.</div>
+  <div class="ex-footer" id="sumExFooter"></div>
+</div>
+
+<!-- Hidden export template: thời khóa biểu lớp -->
+<div id="scheduleExportArea" class="export-card">
+  <div class="ex-header">
+    <img class="ex-logo" src="https://i.ibb.co/wZRKCnpw/10a9a7ae1ede.png" alt="Logo" crossorigin="anonymous">
+    <div class="ex-org">TRUNG TÂM BỒI DƯỠNG VĂN HÓA BÌNH MINH</div>
+    <div class="ex-title">THỜI KHÓA BIỂU LỚP</div>
+    <div class="ex-contact">184/31/6 Lê Đình Cẩn, Phường Tân Tạo &nbsp;•&nbsp; ĐT: 0969 068 849 &nbsp;•&nbsp; Email: vutluc@gmail.com</div>
+  </div>
+  <div class="ex-meta">
+    <div><b>Lớp:</b> <span id="schExClassName"></span></div>
+    <div><b>Số buổi/tuần:</b> <span id="schExCount"></span></div>
+  </div>
+  <table>
+    <thead>
+      <tr><th style="width:120px;">Thứ</th><th>Giờ học</th><th>Phòng</th></tr>
+    </thead>
+    <tbody id="schExTableBody"></tbody>
+  </table>
+  <div class="ex-footer" id="schExFooter"></div>
+</div>
+
+<script>
+const GRADES = ["Tốt","Khá","Đạt","Chưa đạt"];
+const GRADE_CLASS = {"Tốt":"tot","Khá":"kha","Đạt":"dat","Chưa đạt":"chuadat"};
+const STORE_KEY = "binhMinhData_v1";
+
+let data = loadData();
+let currentClassId = null;
+let editingStudentId = null;
+
+function loadData(){
+  let d = null;
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw) d = JSON.parse(raw);
+  }catch(e){}
+  if(!d) d = { classes: [], evaluations: [] };
+  if(!d.tuition) d.tuition = [];
+  if(!d.documents) d.documents = [];
+  return d;
+}
+function saveData(){
+  localStorage.setItem(STORE_KEY, JSON.stringify(data));
+}
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+// ---------- TAB SWITCHING ----------
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tabpage').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    if(btn.dataset.tab === 'tab-dashboard'){ renderDashboard(); }
+    if(btn.dataset.tab === 'tab-schedule'){ refreshScheduleClassSelect(); onScheduleContextChange(); }
+    if(btn.dataset.tab === 'tab-eval'){ refreshEvalClassSelect(); onEvalContextChange(); }
+    if(btn.dataset.tab === 'tab-fee'){ refreshFeeClassSelect(); onFeeContextChange(); refreshDebtSelects(); renderDebtList(); }
+    if(btn.dataset.tab === 'tab-docs'){ refreshDocClassSelect(); onDocContextChange(); }
+    if(btn.dataset.tab === 'tab-summary'){ refreshSummarySelects(); onSummaryContextChange(); }
+    if(btn.dataset.tab === 'tab-history'){ renderHistory(); }
+  });
+});
+
+// ---------- CLASS MANAGEMENT ----------
+function addClass(){
+  const name = document.getElementById('newClassName').value.trim();
+  if(!name){ alert('Vui lòng nhập tên lớp.'); return; }
+  const cls = { id: uid(), name, students: [] };
+  data.classes.push(cls);
+  saveData();
+  document.getElementById('newClassName').value = '';
+  currentClassId = cls.id;
+  renderClassChips();
+  renderStudentPanel();
+  renderDashboard();
+}
+
+function deleteClass(id){
+  if(!confirm('Xóa lớp này? Toàn bộ học sinh và đánh giá liên quan sẽ bị xóa.')) return;
+  data.classes = data.classes.filter(c=>c.id!==id);
+  data.evaluations = data.evaluations.filter(e=>e.classId!==id);
+  data.tuition = data.tuition.filter(t=>t.classId!==id);
+  data.documents = data.documents.filter(doc=>doc.classId!==id);
+  if(currentClassId===id) currentClassId = null;
+  saveData();
+  renderClassChips();
+  renderStudentPanel();
+  renderDashboard();
+}
+
+function selectClass(id){
+  currentClassId = id;
+  renderClassChips();
+  renderStudentPanel();
+}
+
+function renderClassChips(){
+  const wrap = document.getElementById('classChipList');
+  wrap.innerHTML = '';
+  if(data.classes.length===0){
+    wrap.innerHTML = '<div class="empty">Chưa có lớp nào.</div>';
+    return;
+  }
+  data.classes.forEach(c=>{
+    const chip = document.createElement('div');
+    chip.className = 'class-chip' + (c.id===currentClassId ? ' active' : '');
+    chip.innerHTML = '<span>'+escapeHtml(c.name)+'</span><span class="count">'+c.students.length+' HS</span>';
+    chip.onclick = ()=> selectClass(c.id);
+    wrap.appendChild(chip);
+
+    const del = document.createElement('span');
+    del.textContent = '✕';
+    del.style.marginLeft = '4px';
+    del.style.cursor = 'pointer';
+    del.style.opacity = '.7';
+    del.onclick = (e)=>{ e.stopPropagation(); deleteClass(c.id); };
+    chip.appendChild(del);
+  });
+}
+
+function renderStudentPanel(){
+  const card = document.getElementById('studentCard');
+  const cls = data.classes.find(c=>c.id===currentClassId);
+  if(!cls){ card.style.display='none'; return; }
+  card.style.display='block';
+  document.getElementById('studentCardTitle').textContent = 'Học sinh lớp: ' + cls.name;
+
+  const tbody = document.getElementById('studentTableBody');
+  tbody.innerHTML = '';
+  document.getElementById('studentEmpty').style.display = cls.students.length ? 'none' : 'block';
+  cls.students.forEach((s,i)=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>'+(i+1)+'</td>'+
+      '<td>'+escapeHtml(s.name)+'</td>'+
+      '<td>'+(s.dob ? formatDate(s.dob) : '')+'</td>'+
+      '<td>'+escapeHtml(s.phone||'')+'</td>'+
+      '<td>'+escapeHtml(s.address||'')+'</td>'+
+      '<td><button class="btn small ghost" onclick="startEditStudent(\''+s.id+'\')">Sửa</button> '+
+        '<button class="btn danger" onclick="deleteStudent(\''+s.id+'\')">Xóa</button></td>';
+    tbody.appendChild(tr);
+  });
+}
+
+function submitStudentForm(){
+  if(editingStudentId) updateStudent();
+  else addStudent();
+}
+
+function addStudent(){
+  const cls = data.classes.find(c=>c.id===currentClassId);
+  if(!cls) return;
+  const name = document.getElementById('stuName').value.trim();
+  const dob = document.getElementById('stuDob').value;
+  const phone = document.getElementById('stuPhone').value.trim();
+  const address = document.getElementById('stuAddress').value.trim();
+  if(!name){ alert('Vui lòng nhập họ tên học sinh.'); return; }
+  cls.students.push({ id: uid(), name, dob, phone, address });
+  saveData();
+  document.getElementById('stuName').value='';
+  document.getElementById('stuDob').value='';
+  document.getElementById('stuPhone').value='';
+  document.getElementById('stuAddress').value='';
+  renderClassChips();
+  renderStudentPanel();
+  renderDashboard();
+}
+
+function startEditStudent(id){
+  const cls = data.classes.find(c=>c.id===currentClassId);
+  if(!cls) return;
+  const stu = cls.students.find(s=>s.id===id);
+  if(!stu) return;
+  editingStudentId = id;
+  document.getElementById('stuName').value = stu.name;
+  document.getElementById('stuDob').value = stu.dob || '';
+  document.getElementById('stuPhone').value = stu.phone || '';
+  document.getElementById('stuAddress').value = stu.address || '';
+  document.getElementById('stuSubmitBtn').textContent = '💾 Cập nhật học sinh';
+  document.getElementById('stuCancelBtn').style.display = '';
+  document.getElementById('stuName').focus();
+}
+
+function cancelEditStudent(){
+  editingStudentId = null;
+  document.getElementById('stuName').value = '';
+  document.getElementById('stuDob').value = '';
+  document.getElementById('stuPhone').value = '';
+  document.getElementById('stuAddress').value = '';
+  document.getElementById('stuSubmitBtn').textContent = '+ Thêm học sinh';
+  document.getElementById('stuCancelBtn').style.display = 'none';
+}
+
+function updateStudent(){
+  const cls = data.classes.find(c=>c.id===currentClassId);
+  if(!cls) return;
+  const stu = cls.students.find(s=>s.id===editingStudentId);
+  if(!stu) return;
+  const name = document.getElementById('stuName').value.trim();
+  if(!name){ alert('Vui lòng nhập họ tên học sinh.'); return; }
+  stu.name = name;
+  stu.dob = document.getElementById('stuDob').value;
+  stu.phone = document.getElementById('stuPhone').value.trim();
+  stu.address = document.getElementById('stuAddress').value.trim();
+  saveData();
+  cancelEditStudent();
+  renderClassChips();
+  renderStudentPanel();
+}
+
+function deleteStudent(id){
+  const cls = data.classes.find(c=>c.id===currentClassId);
+  if(!cls) return;
+  if(!confirm('Xóa học sinh này khỏi lớp?')) return;
+  cls.students = cls.students.filter(s=>s.id!==id);
+  data.tuition = data.tuition.filter(t=>t.studentId!==id);
+  if(editingStudentId===id) cancelEditStudent();
+  saveData();
+  renderClassChips();
+  renderStudentPanel();
+  renderDashboard();
+}
+
+// ---------- DASHBOARD ----------
+function statBox(num, label){
+  return '<div class="stat-box"><div class="num">'+num+'</div><div class="label">'+label+'</div></div>';
+}
+
+function renderDashboard(){
+  const grid = document.getElementById('statGrid');
+  if(!grid) return;
+  const totalClasses = data.classes.length;
+  const totalStudents = data.classes.reduce((sum,c)=>sum+c.students.length,0);
+  const totalSessions = data.evaluations.length;
+
+  const now = new Date();
+  const curY = now.getFullYear(), curM = now.getMonth()+1;
+  let revenue = 0;
+  data.tuition.forEach(t=>{
+    if(t.paid && t.year===curY && t.month===curM){
+      const cls = data.classes.find(c=>c.id===t.classId);
+      if(cls) revenue += (cls.tuitionFee||0);
+    }
+  });
+
+  grid.innerHTML =
+    statBox(totalClasses, 'Tổng số lớp') +
+    statBox(totalStudents, 'Tổng số học sinh') +
+    statBox(totalSessions, 'Buổi đã đánh giá') +
+    statBox(revenue.toLocaleString('vi-VN')+' đ', 'Học phí đã thu tháng ' + curM + '/' + curY);
+
+  onGlobalSearch();
+}
+
+function onGlobalSearch(){
+  const input = document.getElementById('globalSearchInput');
+  const results = document.getElementById('searchResults');
+  if(!input || !results) return;
+  const q = input.value.trim().toLowerCase();
+  if(!q){ results.innerHTML = ''; return; }
+
+  const matches = [];
+  data.classes.forEach(c=>{
+    c.students.forEach(s=>{
+      const hay = (s.name+' '+(s.phone||'')).toLowerCase();
+      if(hay.includes(q)) matches.push({ student: s, cls: c });
+    });
+  });
+
+  if(matches.length===0){
+    results.innerHTML = '<div class="empty">Không tìm thấy học sinh phù hợp.</div>';
+    return;
+  }
+
+  results.innerHTML = matches.map(m=>
+    '<div class="doc-item">'+
+      '<div class="doc-icon">🎓</div>'+
+      '<div class="info"><b>'+escapeHtml(m.student.name)+'</b>'+
+        '<span>Lớp: '+escapeHtml(m.cls.name)+(m.student.phone ? ' • SĐT: '+escapeHtml(m.student.phone) : '')+'</span>'+
+      '</div>'+
+      '<div class="doc-actions">'+
+        '<button class="btn small ghost" onclick="jumpToClass(\''+m.cls.id+'\')">Xem lớp</button>'+
+      '</div>'+
+    '</div>'
+  ).join('');
+}
+
+function jumpToClass(classId){
+  currentClassId = classId;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tabpage').forEach(p=>p.classList.remove('active'));
+  document.querySelector('[data-tab="tab-class"]').classList.add('active');
+  document.getElementById('tab-class').classList.add('active');
+  renderClassChips();
+  renderStudentPanel();
+}
+
+function exportBackup(){
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  const stamp = new Date().toISOString().slice(0,10);
+  link.href = url;
+  link.download = 'SaoLuu_BinhMinh_' + stamp + '.json';
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+function importBackup(event){
+  const file = event.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    let parsed;
+    try{
+      parsed = JSON.parse(e.target.result);
+    }catch(err){
+      alert('Không đọc được file. Vui lòng chọn đúng file sao lưu JSON.');
+      return;
+    }
+    if(!parsed || !Array.isArray(parsed.classes)){
+      alert('File sao lưu không hợp lệ.');
+      return;
+    }
+    if(!confirm('Khôi phục sẽ GHI ĐÈ toàn bộ dữ liệu hiện tại bằng dữ liệu trong file này. Bạn có chắc chắn muốn tiếp tục?')) return;
+
+    if(!parsed.evaluations) parsed.evaluations = [];
+    if(!parsed.tuition) parsed.tuition = [];
+    if(!parsed.documents) parsed.documents = [];
+    data = parsed;
+    saveData();
+    alert('Khôi phục dữ liệu thành công!');
+    location.reload();
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+// ---------- EVALUATION ----------
+function refreshEvalClassSelect(){
+  const sel = document.getElementById('evalClassSelect');
+  const prev = sel.value;
+  sel.innerHTML = '';
+  data.classes.forEach(c=>{
+    const opt = document.createElement('option');
+    opt.value = c.id;
+    opt.textContent = c.name + ' (' + c.students.length + ' HS)';
+    sel.appendChild(opt);
+  });
+  if(prev && data.classes.some(c=>c.id===prev)) sel.value = prev;
+  else if(currentClassId && data.classes.some(c=>c.id===currentClassId)) sel.value = currentClassId;
+
+  if(!document.getElementById('evalDate').value){
+    document.getElementById('evalDate').value = new Date().toISOString().slice(0,10);
+  }
+}
+
+function onEvalContextChange(){
+  const sel = document.getElementById('evalClassSelect');
+  const classId = sel.value;
+  const date = document.getElementById('evalDate').value;
+  const cls = data.classes.find(c=>c.id===classId);
+
+  if(!cls || cls.students.length===0){
+    document.getElementById('evalNoClass').style.display = 'block';
+    document.getElementById('evalContent').style.display = 'none';
+    return;
+  }
+  document.getElementById('evalNoClass').style.display = 'none';
+  document.getElementById('evalContent').style.display = 'block';
+
+  const existing = data.evaluations.find(e=>e.classId===classId && e.date===date);
+  const tbody = document.getElementById('evalTableBody');
+  tbody.innerHTML = '';
+
+  cls.students.forEach((s,i)=>{
+    const rec = existing ? existing.records.find(r=>r.studentId===s.id) : null;
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>'+(i+1)+'</td><td>'+escapeHtml(s.name)+'</td>'+
+      gradeCell('chuyenCan', s.id, rec) +
+      gradeCell('thaiDo', s.id, rec) +
+      gradeCell('baiTapLop', s.id, rec) +
+      gradeCell('baiTapVeNha', s.id, rec);
+    tbody.appendChild(tr);
+  });
+
+  document.getElementById('evalNote').value = existing ? (existing.note||'') : '';
+
+  // attach change listeners to color selects
+  tbody.querySelectorAll('select').forEach(sel=>{
+    colorizeSelect(sel);
+    sel.addEventListener('change', ()=>colorizeSelect(sel));
+  });
+}
+
+function gradeCell(field, studentId, rec){
+  const val = rec ? rec[field] : '';
+  let opts = '<option value="">-- chọn --</option>';
+  GRADES.forEach(g=>{
+    opts += '<option value="'+g+'"'+(val===g?' selected':'')+'>'+g+'</option>';
+  });
+  return '<td><select data-student="'+studentId+'" data-field="'+field+'">'+opts+'</select></td>';
+}
+
+function colorizeSelect(sel){
+  sel.classList.remove('grade-tot','grade-kha','grade-dat','grade-chuadat');
+  const cls = GRADE_CLASS[sel.value];
+  if(cls) sel.classList.add('grade-'+cls);
+}
+
+function applyBulkGrade(){
+  const val = document.getElementById('bulkGrade').value;
+  if(!val) return;
+  document.querySelectorAll('#evalTableBody select').forEach(sel=>{
+    sel.value = val;
+    colorizeSelect(sel);
+  });
+  document.getElementById('bulkGrade').value = '';
+}
+
+function saveEvaluation(){
+  const classId = document.getElementById('evalClassSelect').value;
+  const date = document.getElementById('evalDate').value;
+  const cls = data.classes.find(c=>c.id===classId);
+  if(!cls || !date){ alert('Vui lòng chọn lớp và ngày học.'); return; }
+
+  const rows = document.querySelectorAll('#evalTableBody select');
+  const byStudent = {};
+  let incomplete = false;
+  rows.forEach(sel=>{
+    const sid = sel.dataset.student;
+    const field = sel.dataset.field;
+    if(!byStudent[sid]) byStudent[sid] = { studentId: sid };
+    byStudent[sid][field] = sel.value;
+    if(!sel.value) incomplete = true;
+  });
+  if(incomplete && !confirm('Có ô đánh giá chưa được chọn. Vẫn lưu?')) return;
+
+  const records = Object.values(byStudent);
+  const note = document.getElementById('evalNote').value.trim();
+
+  const existingIdx = data.evaluations.findIndex(e=>e.classId===classId && e.date===date);
+  const evalObj = { id: existingIdx>=0 ? data.evaluations[existingIdx].id : uid(), classId, date, note, records, savedAt: new Date().toISOString() };
+
+  if(existingIdx>=0) data.evaluations[existingIdx] = evalObj;
+  else data.evaluations.push(evalObj);
+
+  saveData();
+  alert('Đã lưu đánh giá buổi học ngày ' + formatDate(date) + ' cho lớp ' + cls.name + '.');
+  renderHistory();
+  renderDashboard();
+}
+
+// ---------- EXPORT IMAGE ----------
+function exportImage(){
+  const classId = document.getElementById('evalClassSelect').value;
+  const date = document.getElementById('evalDate').value;
+  const cls = data.classes.find(c=>c.id===classId);
+  if(!cls){ alert('Vui lòng chọn lớp.'); return; }
+
+  const rows = document.querySelectorAll('#evalTableBody select');
+  const byStudent = {};
+  rows.forEach(sel=>{
+    const sid = sel.dataset.student;
+    const field = sel.dataset.field;
+    if(!byStudent[sid]) byStudent[sid] = { studentId: sid };
+    byStudent[sid][field] = sel.value;
+  });
+  const note = document.getElementById('evalNote').value.trim();
+
+  buildExportArea(cls, date, Object.values(byStudent), note);
+
+  const safeClass = cls.name.replace(/[^a-zA-Z0-9à-ỹÀ-Ỹ]+/g,'_');
+  captureExportArea('exportArea', 'DanhGia_' + safeClass + '_' + date + '.png');
+}
+
+function exportImageFromHistory(evalId){
+  const ev = data.evaluations.find(e=>e.id===evalId);
+  if(!ev) return;
+  const cls = data.classes.find(c=>c.id===ev.classId);
+  if(!cls) return;
+  buildExportArea(cls, ev.date, ev.records, ev.note);
+  const safeClass = cls.name.replace(/[^a-zA-Z0-9à-ỹÀ-Ỹ]+/g,'_');
+  captureExportArea('exportArea', 'DanhGia_' + safeClass + '_' + ev.date + '.png');
+}
+
+function captureExportArea(areaId, filename){
+  const area = document.getElementById(areaId);
+  const logoImg = area.querySelector('.ex-logo');
+  const runCapture = ()=>{
+    html2canvas(area, {scale:2, backgroundColor:'#ffffff', useCORS:true, allowTaint:true}).then(canvas=>{
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+  };
+  if(logoImg && !logoImg.complete){
+    logoImg.onload = runCapture;
+    logoImg.onerror = runCapture;
+  } else {
+    runCapture();
+  }
+}
+
+function buildExportArea(cls, date, records, note){
+  document.getElementById('exClassName').textContent = cls.name;
+  document.getElementById('exDate').textContent = formatDate(date);
+  document.getElementById('exNote').textContent = note || '(Không có)';
+  document.getElementById('exFooter').textContent = 'Xuất lúc: ' + new Date().toLocaleString('vi-VN');
+
+  const tbody = document.getElementById('exTableBody');
+  tbody.innerHTML = '';
+  cls.students.forEach((s,i)=>{
+    const rec = records.find(r=>r.studentId===s.id) || {};
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>'+(i+1)+'</td><td class="name">'+escapeHtml(s.name)+'</td>'+
+      exGradeTd(rec.chuyenCan) + exGradeTd(rec.thaiDo) + exGradeTd(rec.baiTapLop) + exGradeTd(rec.baiTapVeNha);
+    tbody.appendChild(tr);
+  });
+}
+
+function exGradeTd(val){
+  if(!val) return '<td style="text-align:center;color:#aaa;">--</td>';
+  const cls = GRADE_CLASS[val] || '';
+  return '<td style="text-align:center;"><span class="grade-tag tag-'+cls+'">'+val+'</span></td>';
+}
+
+// ---------- TUITION FEE ----------
+function refreshFeeClassSelect(){
+  const sel = document.getElementById('feeClassSelect');
+  const prev = sel.value;
+  sel.innerHTML = '';
+  data.classes.forEach(c=>{
+    const opt = document.createElement('option');
+    opt.value = c.id;
+    opt.textContent = c.name + ' (' + c.students.length + ' HS)';
+    sel.appendChild(opt);
+  });
+  if(prev && data.classes.some(c=>c.id===prev)) sel.value = prev;
+  else if(currentClassId && data.classes.some(c=>c.id===currentClassId)) sel.value = currentClassId;
+
+  const yearSel = document.getElementById('feeYearSelect');
+  if(!yearSel.dataset.inited){
+    const nowY = new Date().getFullYear();
+    for(let y=nowY-1; y<=nowY+1; y++){
+      const opt = document.createElement('option');
+      opt.value = y; opt.textContent = 'Năm ' + y;
+      if(y===nowY) opt.selected = true;
+      yearSel.appendChild(opt);
+    }
+    yearSel.dataset.inited = '1';
+  }
+}
+
+function onFeeContextChange(){
+  const classId = document.getElementById('feeClassSelect').value;
+  const cls = data.classes.find(c=>c.id===classId);
+  document.getElementById('feeAmount').value = cls && cls.tuitionFee ? cls.tuitionFee : '';
+
+  if(!cls || cls.students.length===0){
+    document.getElementById('feeNoClass').style.display = 'block';
+    document.getElementById('feeContent').style.display = 'none';
+    return;
+  }
+  document.getElementById('feeNoClass').style.display = 'none';
+  document.getElementById('feeContent').style.display = 'block';
+  renderFeeTable();
+}
+
+function saveClassFee(){
+  const classId = document.getElementById('feeClassSelect').value;
+  const cls = data.classes.find(c=>c.id===classId);
+  if(!cls) return;
+  const amt = parseInt(document.getElementById('feeAmount').value, 10);
+  cls.tuitionFee = isNaN(amt) ? 0 : amt;
+  saveData();
+  renderFeeTable();
+  renderDebtList();
+  renderDashboard();
+  alert('Đã lưu mức học phí cho lớp ' + cls.name + '.');
+}
+
+function getFeeRecord(classId, studentId, year, month){
+  return data.tuition.find(t=>t.classId===classId && t.studentId===studentId && t.year===year && t.month===month);
+}
+
+function renderFeeTable(){
+  const classId = document.getElementById('feeClassSelect').value;
+  const year = parseInt(document.getElementById('feeYearSelect').value, 10);
+  const cls = data.classes.find(c=>c.id===classId);
+  if(!cls) return;
+  const tbody = document.getElementById('feeTableBody');
+  tbody.innerHTML = '';
+
+  cls.students.forEach((s,i)=>{
+    const tr = document.createElement('tr');
+    let cellsHtml = '<td>'+(i+1)+'</td><td>'+escapeHtml(s.name)+'</td>';
+    let paidCount = 0;
+    for(let m=1; m<=12; m++){
+      const rec = getFeeRecord(classId, s.id, year, m);
+      const checked = !!(rec && rec.paid);
+      if(checked) paidCount++;
+      const dateVal = rec && rec.paidAt ? rec.paidAt : new Date().toISOString().slice(0,10);
+      cellsHtml += '<td class="fee-cell">'+
+        '<input type="checkbox" '+(checked?'checked':'')+' onchange="toggleFee(\''+classId+'\',\''+s.id+'\','+year+','+m+',this)">'+
+        '<input type="date" class="fee-date" style="'+(checked?'':'display:none;')+'" value="'+dateVal+'" onchange="updateFeeDate(\''+classId+'\',\''+s.id+'\','+year+','+m+',this)">'+
+        '</td>';
+    }
+    cellsHtml += '<td style="font-weight:700;color:var(--secondary);">'+paidCount+'/12</td>';
+    tr.innerHTML = cellsHtml;
+    tbody.appendChild(tr);
+  });
+
+  renderFeeSummary(cls, classId, year);
+}
+
+function toggleFee(classId, studentId, year, month, checkboxEl){
+  let rec = getFeeRecord(classId, studentId, year, month);
+  const dateInput = checkboxEl.nextElementSibling;
+  if(checkboxEl.checked){
+    const today = new Date().toISOString().slice(0,10);
+    if(!rec){
+      rec = { id: uid(), classId, studentId, year, month, paid:true, paidAt: today };
+      data.tuition.push(rec);
+    } else {
+      rec.paid = true;
+      if(!rec.paidAt) rec.paidAt = today;
+    }
+    dateInput.value = rec.paidAt;
+    dateInput.style.display = '';
+  } else {
+    if(rec){
+      data.tuition = data.tuition.filter(t=>t.id!==rec.id);
+    }
+    dateInput.style.display = 'none';
+  }
+  saveData();
+  renderFeeTable();
+  renderDebtList();
+  renderDashboard();
+}
+
+function updateFeeDate(classId, studentId, year, month, dateEl){
+  const rec = getFeeRecord(classId, studentId, year, month);
+  if(rec){
+    rec.paidAt = dateEl.value;
+    saveData();
+  }
+}
+
+function renderFeeSummary(cls, classId, year){
+  const fee = cls.tuitionFee || 0;
+  let paidMonths = 0;
+  cls.students.forEach(s=>{
+    for(let m=1; m<=12; m++){
+      const rec = getFeeRecord(classId, s.id, year, m);
+      if(rec && rec.paid) paidMonths++;
+    }
+  });
+  const total = paidMonths * fee;
+  const summary = document.getElementById('feeSummary');
+  if(fee>0){
+    summary.textContent = 'Tổng số lượt đã đóng: ' + paidMonths + ' • Tổng thu (ước tính): ' + total.toLocaleString('vi-VN') + ' đ';
+  } else {
+    summary.textContent = 'Tổng số lượt đã đóng: ' + paidMonths + ' (chưa thiết lập mức học phí/tháng cho lớp này).';
+  }
+}
+
+function refreshDebtSelects(){
+  const monthSel = document.getElementById('debtMonthSelect');
+  if(!monthSel.dataset.inited){
+    for(let m=1; m<=12; m++){
+      const opt = document.createElement('option');
+      opt.value = m; opt.textContent = 'Tháng ' + m;
+      monthSel.appendChild(opt);
+    }
+    monthSel.dataset.inited = '1';
+  }
+
+  const yearSel = document.getElementById('debtYearSelect');
+  if(!yearSel.dataset.inited){
+    const now = new Date();
+    const nowY = now.getFullYear();
+    for(let y=nowY-1; y<=nowY+1; y++){
+      const opt = document.createElement('option');
+      opt.value = y; opt.textContent = 'Năm ' + y;
+      if(y===nowY) opt.selected = true;
+      yearSel.appendChild(opt);
+    }
+    yearSel.dataset.inited = '1';
+    monthSel.value = now.getMonth()+1;
+  }
+}
+
+function renderDebtList(){
+  const monthSel = document.getElementById('debtMonthSelect');
+  const yearSel = document.getElementById('debtYearSelect');
+  if(!monthSel || !yearSel || !monthSel.value || !yearSel.value) return;
+  const month = parseInt(monthSel.value, 10);
+  const year = parseInt(yearSel.value, 10);
+
+  const rows = [];
+  data.classes.forEach(cls=>{
+    const fee = cls.tuitionFee || 0;
+    if(fee<=0) return;
+    cls.students.forEach(s=>{
+      let unpaid = 0;
+      for(let m=1; m<=month; m++){
+        const rec = getFeeRecord(cls.id, s.id, year, m);
+        if(!rec || !rec.paid) unpaid++;
+      }
+      if(unpaid>0){
+        rows.push({ cls, student: s, unpaid, amount: unpaid*fee });
+      }
+    });
+  });
+  rows.sort((a,b)=> b.unpaid - a.unpaid);
+
+  const list = document.getElementById('debtList');
+  const empty = document.getElementById('debtEmpty');
+  list.innerHTML = '';
+  empty.style.display = rows.length ? 'none' : 'block';
+
+  rows.forEach(r=>{
+    const item = document.createElement('div');
+    item.className = 'doc-item';
+    item.innerHTML =
+      '<div class="doc-icon" style="background:#fdeaea;color:#e03131;">⚠</div>'+
+      '<div class="info"><b>'+escapeHtml(r.student.name)+'</b>'+
+        '<span>Lớp: '+escapeHtml(r.cls.name)+(r.student.phone ? ' • SĐT: '+escapeHtml(r.student.phone) : '')+'</span>'+
+      '</div>'+
+      '<div class="info" style="flex:0 0 auto;text-align:right;">'+
+        '<b style="color:var(--chuadat);">'+r.unpaid+' tháng chưa đóng</b>'+
+        '<span>≈ '+r.amount.toLocaleString('vi-VN')+' đ</span>'+
+      '</div>';
+    list.appendChild(item);
+  });
+}
+
+// ---------- DOCUMENTS (GOOGLE DRIVE LINKS) ----------
+function refreshDocClassSelect(){
+  const sel = document.getElementById('docClassSelect');
+  const prev = sel.value;
+  sel.innerHTML = '';
+  data.classes.forEach(c=>{
+    const opt = document.createElement('option');
+    opt.value = c.id;
+    opt.textContent = c.name;
+    sel.appendChild(opt);
+  });
+  if(prev && data.classes.some(c=>c.id===prev)) sel.value = prev;
+  else if(currentClassId && data.classes.some(c=>c.id===currentClassId)) sel.value = currentClassId;
+}
+
+function onDocContextChange(){
+  const classId = document.getElementById('docClassSelect').value;
+  const cls = data.classes.find(c=>c.id===classId);
+
+  if(!cls){
+    document.getElementById('docNoClass').style.display = 'block';
+    document.getElementById('docContent').style.display = 'none';
+    return;
+  }
+  document.getElementById('docNoClass').style.display = 'none';
+  document.getElementById('docContent').style.display = 'block';
+
+  document.getElementById('docFolderUrl').value = cls.driveFolder || '';
+  const box = document.getElementById('docFolderBox');
+  const link = document.getElementById('docFolderLink');
+  if(cls.driveFolder){
+    box.style.display = 'flex';
+    link.href = cls.driveFolder;
+    link.textContent = cls.driveFolder;
+  } else {
+    box.style.display = 'none';
+  }
+
+  renderDocList();
+}
+
+function saveClassDriveFolder(){
+  const classId = document.getElementById('docClassSelect').value;
+  const cls = data.classes.find(c=>c.id===classId);
+  if(!cls) return;
+  const url = document.getElementById('docFolderUrl').value.trim();
+  if(url && !isValidUrl(url)){ alert('Link thư mục Drive không hợp lệ.'); return; }
+  cls.driveFolder = url;
+  saveData();
+  onDocContextChange();
+  alert('Đã lưu thư mục Drive cho lớp ' + cls.name + '.');
+}
+
+function addDocument(){
+  const classId = document.getElementById('docClassSelect').value;
+  const cls = data.classes.find(c=>c.id===classId);
+  if(!cls) return;
+  const name = document.getElementById('docName').value.trim();
+  const url = document.getElementById('docUrl').value.trim();
+  const note = document.getElementById('docNote').value.trim();
+  if(!name || !url){ alert('Vui lòng nhập tên tài liệu và link Google Drive.'); return; }
+  if(!isValidUrl(url)){ alert('Link Google Drive không hợp lệ.'); return; }
+
+  data.documents.push({ id: uid(), classId, name, url, note, addedAt: new Date().toISOString() });
+  saveData();
+  document.getElementById('docName').value = '';
+  document.getElementById('docUrl').value = '';
+  document.getElementById('docNote').value = '';
+  renderDocList();
+}
+
+function deleteDocument(docId){
+  if(!confirm('Xóa liên kết tài liệu này? (Tài liệu gốc trên Google Drive không bị ảnh hưởng.)')) return;
+  data.documents = data.documents.filter(d=>d.id!==docId);
+  saveData();
+  renderDocList();
+}
+
+function renderDocList(){
+  const classId = document.getElementById('docClassSelect').value;
+  const list = document.getElementById('docList');
+  const empty = document.getElementById('docEmpty');
+  const docs = data.documents
+    .filter(d=>d.classId===classId)
+    .sort((a,b)=> b.addedAt.localeCompare(a.addedAt));
+
+  list.innerHTML = '';
+  empty.style.display = docs.length ? 'none' : 'block';
+
+  docs.forEach(doc=>{
+    const item = document.createElement('div');
+    item.className = 'doc-item';
+    const addedStr = new Date(doc.addedAt).toLocaleString('vi-VN');
+    item.innerHTML =
+      '<div class="doc-icon">📄</div>'+
+      '<div class="info"><b>'+escapeHtml(doc.name)+'</b>'+
+        '<span>Thêm lúc: '+addedStr+(doc.note ? ' • <span class="doc-note">'+escapeHtml(doc.note)+'</span>' : '')+'</span>'+
+      '</div>'+
+      '<div class="doc-actions">'+
+        '<a class="btn small ghost" href="'+escapeHtml(doc.url)+'" target="_blank" rel="noopener">Mở trên Drive</a>'+
+        '<button class="btn danger" onclick="deleteDocument(\''+doc.id+'\')">Xóa</button>'+
+      '</div>';
+    list.appendChild(item);
+  });
+}
+
+function isValidUrl(str){
+  try{ new URL(str); return true; }catch(e){ return false; }
+}
+
+// ---------- MONTHLY SUMMARY / RANKING ----------
+const SCORE_MAP = {"Tốt":4, "Khá":3, "Đạt":2, "Chưa đạt":1};
+const SUMMARY_LABEL_CLASS = {"Tốt":"tot","Khá":"kha","Đạt":"dat","Chưa đạt":"chuadat"};
+
+function scoreToLabel(avg){
+  if(avg >= 3.5) return "Tốt";
+  if(avg >= 2.5) return "Khá";
+  if(avg >= 1.5) return "Đạt";
+  return "Chưa đạt";
+}
+
+function refreshSummarySelects(){
+  const classSel = document.getElementById('sumClassSelect');
+  const prevClass = classSel.value;
+  classSel.innerHTML = '';
+  data.classes.forEach(c=>{
+    const opt = document.createElement('option');
+    opt.value = c.id;
+    opt.textContent = c.name;
+    classSel.appendChild(opt);
+  });
+  if(prevClass && data.classes.some(c=>c.id===prevClass)) classSel.value = prevClass;
+  else if(currentClassId && data.classes.some(c=>c.id===currentClassId)) classSel.value = currentClassId;
+
+  const monthSel = document.getElementById('sumMonthSelect');
+  if(!monthSel.dataset.inited){
+    for(let m=1; m<=12; m++){
+      const opt = document.createElement('option');
+      opt.value = m; opt.textContent = 'Tháng ' + m;
+      monthSel.appendChild(opt);
+    }
+    monthSel.dataset.inited = '1';
+  }
+
+  const yearSel = document.getElementById('sumYearSelect');
+  if(!yearSel.dataset.inited){
+    const now = new Date();
+    const nowY = now.getFullYear();
+    for(let y=nowY-1; y<=nowY+1; y++){
+      const opt = document.createElement('option');
+      opt.value = y; opt.textContent = 'Năm ' + y;
+      if(y===nowY) opt.selected = true;
+      yearSel.appendChild(opt);
+    }
+    yearSel.dataset.inited = '1';
+    monthSel.value = now.getMonth()+1;
+  }
+}
+
+function computeMonthlyStats(classId, year, month){
+  const cls = data.classes.find(c=>c.id===classId);
+  if(!cls) return [];
+  const monthKey = year + '-' + String(month).padStart(2,'0');
+  const evs = data.evaluations.filter(e=>e.classId===classId && e.date.slice(0,7)===monthKey);
+
+  const fields = ['chuyenCan','thaiDo','baiTapLop','baiTapVeNha'];
+  const stats = cls.students.map(s=>{
+    const sums = {chuyenCan:0, thaiDo:0, baiTapLop:0, baiTapVeNha:0};
+    const counts = {chuyenCan:0, thaiDo:0, baiTapLop:0, baiTapVeNha:0};
+    let sessionCount = 0;
+    evs.forEach(ev=>{
+      const rec = ev.records.find(r=>r.studentId===s.id);
+      if(!rec) return;
+      let hasAny = false;
+      fields.forEach(f=>{
+        const pts = SCORE_MAP[rec[f]];
+        if(pts){ sums[f]+=pts; counts[f]++; hasAny = true; }
+      });
+      if(hasAny) sessionCount++;
+    });
+    const avgField = f => counts[f] ? sums[f]/counts[f] : null;
+    const avgChuyenCan = avgField('chuyenCan');
+    const avgThaiDo = avgField('thaiDo');
+    const avgBaiTapLop = avgField('baiTapLop');
+    const avgBaiTapVeNha = avgField('baiTapVeNha');
+    const avgList = [avgChuyenCan, avgThaiDo, avgBaiTapLop, avgBaiTapVeNha].filter(v=>v!==null);
+    const avgTotal = avgList.length ? avgList.reduce((a,b)=>a+b,0)/avgList.length : null;
+    return {
+      student: s,
+      sessionCount,
+      avgChuyenCan, avgThaiDo, avgBaiTapLop, avgBaiTapVeNha,
+      avgTotal,
+      label: avgTotal!==null ? scoreToLabel(avgTotal) : null
+    };
+  });
+
+  stats.sort((a,b)=>{
+    if(a.avgTotal===null && b.avgTotal===null) return 0;
+    if(a.avgTotal===null) return 1;
+    if(b.avgTotal===null) return -1;
+    return b.avgTotal - a.avgTotal;
+  });
+  return stats;
+}
+
+function fmtAvg(v){ return v===null ? '--' : v.toFixed(1); }
+
+function onSummaryContextChange(){
+  const classId = document.getElementById('sumClassSelect').value;
+  const month = parseInt(document.getElementById('sumMonthSelect').value, 10);
+  const year = parseInt(document.getElementById('sumYearSelect').value, 10);
+  const cls = data.classes.find(c=>c.id===classId);
+
+  if(!cls || cls.students.length===0){
+    document.getElementById('sumNoClass').style.display = 'block';
+    document.getElementById('sumContent').style.display = 'none';
+    return;
+  }
+
+  const stats = computeMonthlyStats(classId, year, month);
+  const hasData = stats.some(s=>s.sessionCount>0);
+
+  if(!hasData){
+    document.getElementById('sumNoClass').style.display = 'block';
+    document.getElementById('sumContent').style.display = 'none';
+    return;
+  }
+  document.getElementById('sumNoClass').style.display = 'none';
+  document.getElementById('sumContent').style.display = 'block';
+
+  const tbody = document.getElementById('sumTableBody');
+  tbody.innerHTML = '';
+  stats.forEach((st,i)=>{
+    const rank = i+1;
+    const rankClass = rank<=3 ? ' rank-'+rank : '';
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><span class="rank-badge'+rankClass+'">'+rank+'</span></td>'+
+      '<td style="text-align:left;">'+escapeHtml(st.student.name)+'</td>'+
+      '<td>'+st.sessionCount+'</td>'+
+      '<td>'+fmtAvg(st.avgChuyenCan)+'</td>'+
+      '<td>'+fmtAvg(st.avgThaiDo)+'</td>'+
+      '<td>'+fmtAvg(st.avgBaiTapLop)+'</td>'+
+      '<td>'+fmtAvg(st.avgBaiTapVeNha)+'</td>'+
+      '<td style="font-weight:700;">'+fmtAvg(st.avgTotal)+'</td>'+
+      '<td>'+(st.label ? '<span class="grade-tag tag-'+SUMMARY_LABEL_CLASS[st.label]+'">'+st.label+'</span>' : '--')+'</td>';
+    tbody.appendChild(tr);
+  });
+}
+
+function exportSummaryImage(){
+  const classId = document.getElementById('sumClassSelect').value;
+  const month = parseInt(document.getElementById('sumMonthSelect').value, 10);
+  const year = parseInt(document.getElementById('sumYearSelect').value, 10);
+  const cls = data.classes.find(c=>c.id===classId);
+  if(!cls) return;
+
+  const stats = computeMonthlyStats(classId, year, month).filter(s=>s.sessionCount>0);
+  if(stats.length===0){ alert('Chưa có dữ liệu đánh giá để xuất.'); return; }
+
+  document.getElementById('sumExClassName').textContent = cls.name;
+  document.getElementById('sumExMonth').textContent = 'Tháng ' + month + '/' + year;
+  document.getElementById('sumExFooter').textContent = 'Xuất lúc: ' + new Date().toLocaleString('vi-VN');
+
+  const tbody = document.getElementById('sumExTableBody');
+  tbody.innerHTML = '';
+  stats.forEach((st,i)=>{
+    const rank = i+1;
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td>'+rank+'</td>'+
+      '<td class="name">'+escapeHtml(st.student.name)+'</td>'+
+      '<td>'+st.sessionCount+'</td>'+
+      '<td>'+fmtAvg(st.avgChuyenCan)+'</td>'+
+      '<td>'+fmtAvg(st.avgThaiDo)+'</td>'+
+      '<td>'+fmtAvg(st.avgBaiTapLop)+'</td>'+
+      '<td>'+fmtAvg(st.avgBaiTapVeNha)+'</td>'+
+      '<td style="font-weight:700;">'+fmtAvg(st.avgTotal)+'</td>'+
+      '<td>'+(st.label ? '<span class="grade-tag tag-'+SUMMARY_LABEL_CLASS[st.label]+'">'+st.label+'</span>' : '--')+'</td>';
+    tbody.appendChild(tr);
+  });
+
+  const safeClass = cls.name.replace(/[^a-zA-Z0-9à-ỹÀ-Ỹ]+/g,'_');
+  captureExportArea('summaryExportArea', 'TongKet_' + safeClass + '_T' + month + '_' + year + '.png');
+}
+
+// ---------- SCHEDULE / WEEKLY TIMETABLE ----------
+const DAY_LABELS = {2:'Thứ 2', 3:'Thứ 3', 4:'Thứ 4', 5:'Thứ 5', 6:'Thứ 6', 7:'Thứ 7', 8:'Chủ nhật'};
+
+function refreshScheduleClassSelect(){
+  const sel = document.getElementById('schClassSelect');
+  const prev = sel.value;
+  sel.innerHTML = '';
+  data.classes.forEach(c=>{
+    const opt = document.createElement('option');
+    opt.value = c.id;
+    opt.textContent = c.name;
+    sel.appendChild(opt);
+  });
+  if(prev && data.classes.some(c=>c.id===prev)) sel.value = prev;
+  else if(currentClassId && data.classes.some(c=>c.id===currentClassId)) sel.value = currentClassId;
+}
+
+function onScheduleContextChange(){
+  const classId = document.getElementById('schClassSelect').value;
+  const cls = data.classes.find(c=>c.id===classId);
+  document.getElementById('schNoClass').style.display = cls ? 'none' : 'block';
+  renderScheduleList();
+  renderClassScheduleTable();
+  renderWeekTable();
+}
+
+function renderClassScheduleTable(){
+  const classId = document.getElementById('schClassSelect').value;
+  const cls = data.classes.find(c=>c.id===classId);
+  const tbody = document.getElementById('classScheduleTableBody');
+  const empty = document.getElementById('classScheduleEmpty');
+  tbody.innerHTML = '';
+  if(!cls){ empty.style.display = 'block'; return; }
+  const slots = (cls.schedule||[]).slice().sort((a,b)=> a.day-b.day || a.start.localeCompare(b.start));
+  empty.style.display = slots.length ? 'none' : 'block';
+  slots.forEach(sl=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>'+DAY_LABELS[sl.day]+'</td><td>'+sl.start+' - '+sl.end+'</td><td>'+(sl.room ? escapeHtml(sl.room) : '--')+'</td>';
+    tbody.appendChild(tr);
+  });
+}
+
+function exportClassSchedule(){
+  const classId = document.getElementById('schClassSelect').value;
+  const cls = data.classes.find(c=>c.id===classId);
+  if(!cls){ alert('Vui lòng chọn lớp.'); return; }
+  const slots = (cls.schedule||[]).slice().sort((a,b)=> a.day-b.day || a.start.localeCompare(b.start));
+  if(slots.length===0){ alert('Lớp này chưa có lịch học để xuất.'); return; }
+
+  document.getElementById('schExClassName').textContent = cls.name;
+  document.getElementById('schExCount').textContent = slots.length + ' buổi/tuần';
+  document.getElementById('schExFooter').textContent = 'Xuất lúc: ' + new Date().toLocaleString('vi-VN');
+
+  const tbody = document.getElementById('schExTableBody');
+  tbody.innerHTML = '';
+  slots.forEach(sl=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>'+DAY_LABELS[sl.day]+'</td><td>'+sl.start+' - '+sl.end+'</td><td>'+(sl.room ? escapeHtml(sl.room) : '--')+'</td>';
+    tbody.appendChild(tr);
+  });
+
+  const safeClass = cls.name.replace(/[^a-zA-Z0-9à-ỹÀ-Ỹ]+/g,'_');
+  captureExportArea('scheduleExportArea', 'ThoiKhoaBieu_' + safeClass + '.png');
+}
+
+function addScheduleSlot(){
+  const classId = document.getElementById('schClassSelect').value;
+  const cls = data.classes.find(c=>c.id===classId);
+  if(!cls){ alert('Vui lòng tạo lớp trước.'); return; }
+  const day = parseInt(document.getElementById('schDay').value, 10);
+  const start = document.getElementById('schStart').value;
+  const end = document.getElementById('schEnd').value;
+  const room = document.getElementById('schRoom').value.trim();
+  if(!start || !end){ alert('Vui lòng nhập giờ bắt đầu và kết thúc.'); return; }
+  if(start >= end){ alert('Giờ kết thúc phải sau giờ bắt đầu.'); return; }
+  if(!cls.schedule) cls.schedule = [];
+  cls.schedule.push({ id: uid(), day, start, end, room });
+  saveData();
+  document.getElementById('schRoom').value = '';
+  renderScheduleList();
+  renderClassScheduleTable();
+  renderWeekTable();
+}
+
+function deleteScheduleSlot(classId, slotId){
+  const cls = data.classes.find(c=>c.id===classId);
+  if(!cls) return;
+  cls.schedule = (cls.schedule||[]).filter(sl=>sl.id!==slotId);
+  saveData();
+  renderScheduleList();
+  renderClassScheduleTable();
+  renderWeekTable();
+}
+
+function renderScheduleList(){
+  const classId = document.getElementById('schClassSelect').value;
+  const cls = data.classes.find(c=>c.id===classId);
+  const list = document.getElementById('schList');
+  list.innerHTML = '';
+  if(!cls) return;
+  const slots = (cls.schedule||[]).slice().sort((a,b)=> a.day-b.day || a.start.localeCompare(b.start));
+  if(slots.length===0){
+    list.innerHTML = '<div class="empty">Lớp này chưa có lịch học nào.</div>';
+    return;
+  }
+  slots.forEach(sl=>{
+    const item = document.createElement('div');
+    item.className = 'doc-item';
+    item.innerHTML =
+      '<div class="doc-icon">🗓</div>'+
+      '<div class="info"><b>'+DAY_LABELS[sl.day]+' • '+sl.start+' - '+sl.end+'</b>'+
+        '<span>'+(sl.room ? 'Phòng: '+escapeHtml(sl.room) : 'Chưa gán phòng')+'</span>'+
+      '</div>'+
+      '<div class="doc-actions">'+
+        '<button class="btn danger" onclick="deleteScheduleSlot(\''+classId+'\',\''+sl.id+'\')">Xóa</button>'+
+      '</div>';
+    list.appendChild(item);
+  });
+}
+
+function timeOverlap(aStart, aEnd, bStart, bEnd){
+  return aStart < bEnd && bStart < aEnd;
+}
+
+function renderWeekTable(){
+  const allSlots = [];
+  data.classes.forEach(c=>{
+    (c.schedule||[]).forEach(sl=>{
+      allSlots.push(Object.assign({}, sl, { className: c.name }));
+    });
+  });
+
+  for(let d=2; d<=8; d++){
+    const daySlots = allSlots.filter(sl=>sl.day===d).sort((a,b)=>a.start.localeCompare(b.start));
+    const col = document.getElementById('weekCol-'+d);
+    if(!col) continue;
+    col.innerHTML = '';
+    if(daySlots.length===0){
+      col.innerHTML = '<span class="empty" style="padding:4px 0;display:block;">--</span>';
+      continue;
+    }
+    daySlots.forEach(sl=>{
+      const conflict = daySlots.some(other=>
+        other!==sl && other.room && sl.room && other.room===sl.room &&
+        timeOverlap(sl.start, sl.end, other.start, other.end)
+      );
+      const div = document.createElement('div');
+      div.className = 'sch-slot' + (conflict ? ' conflict' : '');
+      div.innerHTML = '<b>'+escapeHtml(sl.className)+'</b>'+sl.start+' - '+sl.end+
+        (sl.room ? ' • '+escapeHtml(sl.room) : '')+(conflict ? ' ⚠ trùng phòng' : '');
+      col.appendChild(div);
+    });
+  }
+}
+
+// ---------- HISTORY ----------
+function renderHistory(){
+  const list = document.getElementById('historyList');
+  const empty = document.getElementById('historyEmpty');
+  const sorted = [...data.evaluations].sort((a,b)=> (b.date+b.savedAt).localeCompare(a.date+a.savedAt));
+  list.innerHTML = '';
+  empty.style.display = sorted.length ? 'none' : 'block';
+
+  sorted.forEach(ev=>{
+    const cls = data.classes.find(c=>c.id===ev.classId);
+    if(!cls) return;
+    const item = document.createElement('div');
+    item.className = 'history-item';
+    item.innerHTML =
+      '<div class="info"><b>'+escapeHtml(cls.name)+'</b><span>Ngày: '+formatDate(ev.date)+' • '+ev.records.length+' học sinh đã đánh giá</span></div>'+
+      '<div class="history-actions">'+
+        '<button class="btn small ghost" onclick="viewFromHistory(\''+ev.id+'\')">Xem / Sửa</button>'+
+        '<button class="btn small secondary" onclick="exportImageFromHistory(\''+ev.id+'\')">Xuất ảnh</button>'+
+        '<button class="btn danger" onclick="deleteEvaluation(\''+ev.id+'\')">Xóa</button>'+
+      '</div>';
+    list.appendChild(item);
+  });
+}
+
+function viewFromHistory(evalId){
+  const ev = data.evaluations.find(e=>e.id===evalId);
+  if(!ev) return;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tabpage').forEach(p=>p.classList.remove('active'));
+  document.querySelector('[data-tab="tab-eval"]').classList.add('active');
+  document.getElementById('tab-eval').classList.add('active');
+  refreshEvalClassSelect();
+  document.getElementById('evalClassSelect').value = ev.classId;
+  document.getElementById('evalDate').value = ev.date;
+  onEvalContextChange();
+}
+
+function deleteEvaluation(evalId){
+  if(!confirm('Xóa đánh giá buổi học này?')) return;
+  data.evaluations = data.evaluations.filter(e=>e.id!==evalId);
+  saveData();
+  renderHistory();
+  renderDashboard();
+}
+
+// ---------- UTIL ----------
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function formatDate(iso){
+  if(!iso) return '';
+  const [y,m,d] = iso.split('-');
+  return d+'/'+m+'/'+y;
+}
+
+// ---------- INIT ----------
+renderClassChips();
+renderStudentPanel();
+refreshEvalClassSelect();
+renderHistory();
+renderDashboard();
+</script>
+</body>
+</html>
